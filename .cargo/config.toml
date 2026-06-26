@@ -1,9 +1,8 @@
-# On Windows MSVC, statically link the C runtime so that the resulting EXE does
-# not depend on the vcruntime DLL.
-#
-# See: https://github.com/sharkdp/fd/issues/1874
-
-[target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static"]
-[target.i686-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static"]
+[target.aarch64-apple-ios]
+linker = "clang"
+rustflags = [
+    "-C", "link-arg=--target=aarch64-apple-ios",
+    "-C", "link-arg=-isysroot",
+    "-C", "link-arg=/home/serhat/Projeler/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk",
+    "-C", "link-arg=-fuse-ld=lld"
+]

@@ -1,9 +1,10 @@
 PROFILE=release
 EXE=target/$(PROFILE)/fd
-prefix=/usr/local
+prefix=/var/jb/usr/local
 bindir=$(prefix)/bin
 datadir=$(prefix)/share
 exe_name=fd
+#DESTDIR=layout
 
 $(EXE): Cargo.toml src/**/*.rs
 	cargo build --profile $(PROFILE) --locked
